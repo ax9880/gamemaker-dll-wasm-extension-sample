@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 #include "mines.h"
 
@@ -19,7 +20,7 @@ int main(int argc, char *argv[])
     double x_pos = 2;
     double y_pos = 2;
 
-    unsigned char buffer[5 * 5];
+    char buffer[5 * 5];
     double buffer_size = sizeof(buffer);
     memset(buffer, 0, (size_t)buffer_size);
 
