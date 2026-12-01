@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"MinesTestScript",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"MinesTestScript",
+  "parent":{
+    "name":"ExtensionTest",
+    "path":"ExtensionTest.yyp",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
