@@ -4,7 +4,7 @@ set -e
 # Windows
 cmake --preset windows-release
 
-# WASM
+# Wasm
 export EMSDK=/c/emsdk/
 
 cmake --preset wasm-release
