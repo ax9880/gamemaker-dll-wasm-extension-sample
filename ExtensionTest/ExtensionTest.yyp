@@ -20,10 +20,9 @@
   "name":"ExtensionTest",
   "resources":[
     {"id":{"name":"MinesExtension","path":"extensions/MinesExtension/MinesExtension.yy",},},
-    {"id":{"name":"MinesWebExtension","path":"extensions/MinesWebExtension/MinesWebExtension.yy",},},
     {"id":{"name":"BoardGenerator","path":"objects/BoardGenerator/BoardGenerator.yy",},},
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
-    {"id":{"name":"MinesTestScript","path":"scripts/MinesTestScript/MinesTestScript.yy",},},
+    {"id":{"name":"MinesExtensionScript","path":"scripts/MinesExtensionScript/MinesExtensionScript.yy",},},
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
