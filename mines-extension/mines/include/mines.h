@@ -5,20 +5,20 @@
 
 /*
 @description Set the seed used to generate the board. Call this every time before you generate a board.
-@param {Pointer} seed_address Seed buffer address. The buffer must be buffer_s8 type.
+@param {Pointer} seed_address Seed buffer address. The buffer must be buffer_s8 type. This buffer must be kept alive until after you generate a board.
 @param {Id.Real} seed_size Seed size.
 */
 EXPORT void mines_set_seed(const char *seed, double seed_size);
 
 /*
 @description Set the output buffer where the board is generated. Call this before you generate a board the first time, and if the board sizes changes, you must call this again with a new buffer.
-@param {Pointer} buffer_address Board buffer address. The buffer must be buffer_s8 type.
+@param {Pointer} buffer_address Board buffer address. The buffer must be buffer_s8 type. This buffer must be kept alive until after you generate a board.
 @param {Id.Real} buffer_size Buffer size.
 */
 EXPORT void mines_set_output_buffer(char *buffer, double buffer_size);
 
 /*
-@description Generate a Minesweeper board that can be solved without guessing. Set the seed and output board before calling this method.
+@description Generate a Minesweeper board that can be solved without guessing. Set the seed and output board before calling this method. After doing so, you may clear the seed and output buffers.
 @param {Id.Real} width Board width.
 @param {Id.Real} height Board height.
 @param {Id.Real} mine_count Mine count. Note that depending on the board size and mine count, the final board may have less mines than this, so you should count them after generating the board.
