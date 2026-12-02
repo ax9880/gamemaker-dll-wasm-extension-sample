@@ -4,7 +4,7 @@
 #include "mines.h"
 
 #define WIDTH 5
-#define HEIGHT 5
+#define HEIGHT 4
 
 #define SEED "seed"
 
@@ -20,10 +20,10 @@ int main(int argc, char *argv[])
 
     const double width = WIDTH;
     const double height = HEIGHT;
-    const double mine_count = 5*4;
+    const double mine_count = 5;
 
     const double x_pos = 2;
-    const double y_pos = 2;
+    const double y_pos = 3;
 
     const bool is_no_guess = true;
 
@@ -48,7 +48,7 @@ int main(int argc, char *argv[])
     {
         for (size_t x = 0; x < width; x++)
         {
-            const size_t index = y * height + x;
+            const size_t index = y * width + x;
 
             if (buffer[index] == 1)
             {
