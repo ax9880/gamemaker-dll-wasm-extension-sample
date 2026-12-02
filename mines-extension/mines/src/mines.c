@@ -37,7 +37,7 @@
 #include <tgmath.h>
 
 #ifdef TIME_MINELAYOUT
-    #include "time.h"
+#include "time.h"
 #endif
 
 #include "puzzles.h"
@@ -2723,7 +2723,7 @@ static bool *new_mine_layout(struct grid_info *gi, int w, int h,
  * Game routines
  */
 
- static int open_square(game_state *state, int tile)
+static int open_square(game_state *state, int tile)
 {
     int w = state->w, h = state->h;
 
@@ -2857,8 +2857,25 @@ double mines_generate_board(const double width, const double height,
     state->board = snewn(total_tiles_count, signed char);
     memset(state->board, -2, total_tiles_count);
 
+    const int x_position = (int)x_pos;
+    const int y_position = (int)y_pos;
+
+    if (x_position < 0 || x_position >= params.w)
+    {
+        printf("X position outside range: %d\n", x_position);
+
+        return false;
+    }
+
+    if (y_position < 0 || y_position >= params.h)
+    {
+        printf("Y position outside range: %d\n", y_position);
+
+        return false;
+    }
+
     // Convert (x, y) to tile
-    int tile = (int)y_pos * state->w + (int)x_pos;
+    int tile = y_position * state->w + x_position;
 
     open_square(state, tile);
 

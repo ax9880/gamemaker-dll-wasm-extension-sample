@@ -6,15 +6,17 @@
 #define WIDTH 5
 #define HEIGHT 5
 
+#define SEED "seed"
+
 int main(int argc, char *argv[])
 {
     (void)argc;
     (void)argv;
-    
+
     printf("Hello world\n");
 
-    const char *seed = "seed2";
-    double seed_size = sizeof("seed2");
+    const char *seed = SEED;
+    double seed_size = sizeof(SEED);
 
     double width = WIDTH;
     double height = HEIGHT;
@@ -35,19 +37,28 @@ int main(int argc, char *argv[])
                                      x_pos, y_pos);
 
     printf("rc: %f\n", rc);
+    
+    int real_mines_count = 0;
 
     // Print the board
-    for (size_t x = 0; x < width; x++)
+    for (size_t y = 0; y < height; y++)
     {
-        for (size_t y = 0; y < height; y++)
+        for (size_t x = 0; x < width; x++)
         {
             const size_t index = y * height + x;
+
+            if (buffer[index] == 1)
+            {
+                real_mines_count++;
+            }
 
             printf("%d", buffer[index]);
         }
 
         printf("\n");
     }
+
+    printf("Mines: %d\n", real_mines_count);
 
     return 0;
 }
