@@ -2,6 +2,8 @@
   "FolderOrderSettings":[],
   "ResourceOrderSettings":[
     {"name":"MinesExtension","order":3,"path":"extensions/MinesExtension/MinesExtension.yy",},
+    {"name":"MinesWebExtension","order":5,"path":"extensions/MinesWebExtension/MinesWebExtension.yy",},
+    {"name":"BoardGenerator","order":6,"path":"objects/BoardGenerator/BoardGenerator.yy",},
     {"name":"MinesTestScript","order":4,"path":"scripts/MinesTestScript/MinesTestScript.yy",},
   ],
 }

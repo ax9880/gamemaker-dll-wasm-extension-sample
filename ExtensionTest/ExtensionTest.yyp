@@ -8,7 +8,7 @@
     "children":[],
     "name":"Default",
   },
-  "defaultScriptType":0,
+  "defaultScriptType":1,
   "Folders":[],
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[],
@@ -20,6 +20,8 @@
   "name":"ExtensionTest",
   "resources":[
     {"id":{"name":"MinesExtension","path":"extensions/MinesExtension/MinesExtension.yy",},},
+    {"id":{"name":"MinesWebExtension","path":"extensions/MinesWebExtension/MinesWebExtension.yy",},},
+    {"id":{"name":"BoardGenerator","path":"objects/BoardGenerator/BoardGenerator.yy",},},
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
     {"id":{"name":"MinesTestScript","path":"scripts/MinesTestScript/MinesTestScript.yy",},},
   ],

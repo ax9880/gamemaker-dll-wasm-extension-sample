@@ -3,6 +3,7 @@
 
 set -e
 
+# Note: You only need to configure the project once. You can comment/delete this line while developing
 cmake --preset windows-release
 cmake --build --preset windows-release
 

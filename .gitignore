@@ -1,3 +1,6 @@
 **/build/
 
 *.dll
+*.wasm
+
+**/MinesWebExtension/*.js

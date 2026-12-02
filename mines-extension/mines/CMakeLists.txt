@@ -2,8 +2,20 @@ project(mines)
 
 file(GLOB_RECURSE SOURCES src/ *.c)
 
-if (EMSCRIPTEN)
+if(EMSCRIPTEN)
+    # Creates .wasm and .js files
     add_executable(${PROJECT_NAME} ${SOURCES})
+
+    # Export as a module so that there is no conflict with GameMaker's
+    # runner.wasm. Otherwise, you might get errors like "X is not defined" when
+    # loading this wasm. In addition, export malloc, free, and HEAP8 to allocate
+    # buffers in the memory space of our .wasm module. The pointers that
+    # GameMaker provides are in their own memory space and our module does not
+    # have access to them. We have to copy the data back and forth instead.
+    target_link_options(${PROJECT_NAME} PRIVATE
+        -sMODULARIZE=1 -sEXPORT_NAME=minesModule -sEXPORTED_FUNCTIONS=_malloc,_free -sEXPORTED_RUNTIME_METHODS=HEAP8
+    )
+
 else()
     add_library(${PROJECT_NAME} SHARED ${SOURCES})
 endif()
