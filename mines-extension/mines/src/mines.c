@@ -2734,13 +2734,12 @@ static int open_square(game_state *state, int tile)
      * hasn't been generated yet. Generate it based on the
      * initial click location.
      */
-    char *desc = NULL;
     int nominal_mines;
 
     state->layout->mines = new_mine_layout(
         state->grid, w, h,
         state->layout->nmines_is_proportion, state->layout->nmines,
-        tile, state->layout->unique, state->layout->rs, &desc,
+        tile, state->layout->unique, state->layout->rs, NULL /* game description */,
         &nominal_mines);
 
     /* Rewrite the nominal mine count to be absolute. */
