@@ -22,8 +22,8 @@ int main(int argc, char *argv[])
     const double height = HEIGHT;
     const double mine_count = 5;
 
-    const double x_pos = 2;
-    const double y_pos = 3;
+    const double x_pos = 3;
+    const double y_pos = 2;
 
     const bool is_no_guess = true;
 
