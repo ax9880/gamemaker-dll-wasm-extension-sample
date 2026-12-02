@@ -40,7 +40,7 @@
         {
             "name": "wasm-debug",
             "inherits": "wasm-base",
-            "displayName": "WASM Debug",
+            "displayName": "Wasm Debug",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Debug"
             }
@@ -48,7 +48,7 @@
         {
             "name": "wasm-release",
             "inherits": "wasm-base",
-            "displayName": "WASM Release",
+            "displayName": "Wasm Release",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
             }
@@ -74,13 +74,13 @@
         },
         {
             "name": "wasm-debug",
-            "displayName": "WASM Debug Build",
+            "displayName": "Wasm Debug Build",
             "configurePreset": "wasm-debug",
             "inherits": "base-build"
         },
         {
             "name": "wasm-release",
-            "displayName": "WASM Release Build",
+            "displayName": "Wasm Release Build",
             "configurePreset": "wasm-release",
             "inherits": "base-build"
         }
