@@ -2848,7 +2848,7 @@ double mines_generate_board(const double width, const double height,
     // wh
     int total_tiles_count = state->grid->ntiles;
 
-    // Board: Player knowledge (unused here)
+    // Board: Player knowledge
     state->board = snewn(total_tiles_count, signed char);
     memset(state->board, -2, total_tiles_count);
 
