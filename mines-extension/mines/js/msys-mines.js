@@ -1,6 +1,6 @@
 let minesInstance = null;
 
-// Overrides the locateFile method because Gamemaker puts the .wasm
+// Overrides the locateFile method because GameMaker puts the .wasm
 // in the "assets/" folder
 minesModule({
     locateFile: (path, prefix) => prefix + "assets/" + path
