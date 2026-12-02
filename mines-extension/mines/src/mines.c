@@ -2796,7 +2796,8 @@ void mines_set_output_buffer(char *buffer, double buffer_size)
 
 double mines_generate_board(const double width, const double height,
                             const double mine_count,
-                            const double x_pos, const double y_pos)
+                            const double x_pos, const double y_pos,
+                            const double is_no_guess)
 {
     if (mines_seed == NULL)
     {
@@ -2812,7 +2813,7 @@ double mines_generate_board(const double width, const double height,
     params.nmines_is_proportion = false;
     params.nmines = (int)mine_count;
     params.type = MINES_GRID_SQUARE;
-    params.unique = true;
+    params.unique = (bool)is_no_guess;
     params.first_click_tile = -1;
 
     const char *validation_result = validate_params(&params, true /* full */);

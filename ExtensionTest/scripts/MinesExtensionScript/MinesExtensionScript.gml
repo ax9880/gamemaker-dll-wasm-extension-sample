@@ -1,14 +1,15 @@
 /// @function generate_board(width, height, mine_count, x_pos, y_pos, output_array)
-/// @description Generate a Minesweeper board that can be solved without guessing.
+/// @description Generate a Minesweeper board.
 /// This method generates a random seed, so call randomise() or random_set_seed() beforehand.
 /// @param {Id.Real} width Board width.
 /// @param {Id.Real} height Board height.
 /// @param {Id.Real} mine_count Mine count. Note that depending on the board size and mine count, the final board may have less mines than this, so you should count them after generating the board.
 /// @param {Id.Real} x_pos X coordinate of the first tile selected by the player [0, width - 1]
 /// @param {Id.Real} y_pos Y coordinate of the first tile selected by the player [0, height - 1]
+/// @param {Bool} is_no_guess True if it should be possible to solve the generated board without guessing.
 /// @param {Array} output_array Output array with generated board. 0 = no mine, 1 = mine. If the method fails, the array will not be modified.
 /// @return {Bool} True if board could be generated, false otherwise (for example, some parameters are invalid).
-function generate_board(width, height, mine_count, x_pos, y_pos, output_array)
+function generate_board(width, height, mine_count, x_pos, y_pos, is_no_guess, output_array)
 {
 	if (os_type == os_gxgames)
 	{
@@ -70,11 +71,11 @@ function generate_board(width, height, mine_count, x_pos, y_pos, output_array)
 
 	if (os_type == os_gxgames)
 	{
-		result_code = web_mines_generate_board(width, height, mine_count, x_pos, y_pos);
+		result_code = web_mines_generate_board(width, height, mine_count, x_pos, y_pos, is_no_guess);
 	}
 	else
 	{
-		result_code = mines_generate_board(width, height, mine_count, x_pos, y_pos);
+		result_code = mines_generate_board(width, height, mine_count, x_pos, y_pos, is_no_guess);
 	}
 
 	var is_successful = bool(result_code);

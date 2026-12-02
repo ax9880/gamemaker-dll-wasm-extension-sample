@@ -11,9 +11,11 @@ function generate_board()
 	var x_pos = 2;
 	var y_pos = 3;
 	
+	var is_no_guess = true;
+	
 	var output_array = []
 	
-	var is_successful = generate_board(width, height, mine_count, x_pos, y_pos, output_array);
+	var is_successful = generate_board(width, height, mine_count, x_pos, y_pos, is_no_guess, output_array);
 	
 	if (!is_successful)
 	{

@@ -96,8 +96,8 @@ function minesSetOutputBuffer(bufferPtr, bufferSize) {
     minesInstance._mines_set_output_buffer(internalBufferPtr, bufferSize);
 }
 
-function minesGenerateBoard(width, height, mine_count, x_pos, y_pos) {
-    const result = minesInstance._mines_generate_board(width, height, mine_count, x_pos, y_pos);
+function minesGenerateBoard(width, height, mineCount, xPos, yPos, isNoGuess) {
+    const result = minesInstance._mines_generate_board(width, height, mineCount, xPos, yPos, isNoGuess);
 
     // Copy the result to the output buffer. Read it from the memory of mines.wasm
     const bufferBytes = minesInstance.HEAP8.slice(internalBufferPtr, internalBufferPtr + outputBufferSize);

@@ -16,14 +16,16 @@ int main(int argc, char *argv[])
     printf("Hello world\n");
 
     const char *seed = SEED;
-    double seed_size = sizeof(SEED);
+    const double seed_size = sizeof(SEED);
 
-    double width = WIDTH;
-    double height = HEIGHT;
-    double mine_count = 5;
+    const double width = WIDTH;
+    const double height = HEIGHT;
+    const double mine_count = 5*4;
 
-    double x_pos = 2;
-    double y_pos = 2;
+    const double x_pos = 2;
+    const double y_pos = 2;
+
+    const bool is_no_guess = true;
 
     char buffer[WIDTH * HEIGHT];
     double buffer_size = sizeof(buffer);
@@ -34,10 +36,11 @@ int main(int argc, char *argv[])
 
     double rc = mines_generate_board(width, height,
                                      mine_count,
-                                     x_pos, y_pos);
+                                     x_pos, y_pos,
+                                     is_no_guess);
 
     printf("rc: %f\n", rc);
-    
+
     int real_mines_count = 0;
 
     // Print the board

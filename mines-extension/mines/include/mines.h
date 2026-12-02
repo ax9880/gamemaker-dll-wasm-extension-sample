@@ -18,16 +18,19 @@ EXPORT void mines_set_seed(const char *seed, double seed_size);
 EXPORT void mines_set_output_buffer(char *buffer, double buffer_size);
 
 /*
-@description Generate a Minesweeper board that can be solved without guessing. Set the seed and output board before calling this method. After doing so, you may clear the seed and output buffers.
+@description Generate a Minesweeper board.
+Set the seed and output board before calling this method. After doing so, you may clear the seed and output buffers.
 @param {Id.Real} width Board width.
 @param {Id.Real} height Board height.
 @param {Id.Real} mine_count Mine count. Note that depending on the board size and mine count, the final board may have less mines than this, so you should count them after generating the board.
 @param {Id.Real} x_pos X coordinate of the first tile selected by the player [0, width - 1]
 @param {Id.Real} y_pos Y coordinate of the first tile selected by the player [0, height - 1]
+@param {Bool} is_no_guess True if it should be possible to solve the generated board without guessing.
 @return {Bool} True if board could be generated, false otherwise (for example, some parameters are invalid).
 */
 EXPORT double mines_generate_board(double width, double height,
                                    double mine_count,
-                                   double x_pos, double y_pos);
+                                   double x_pos, double y_pos,
+                                   double is_no_guess);
 
 #endif /* PUZZLES_MINES_H */
