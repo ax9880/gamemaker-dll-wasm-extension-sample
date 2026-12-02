@@ -3,4 +3,4 @@
 *.dll
 *.wasm
 
-**/MinesWebExtension/*.js
+**/MinesExtension/*.js
