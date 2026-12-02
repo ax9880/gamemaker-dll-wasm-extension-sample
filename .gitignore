@@ -4,3 +4,5 @@
 *.wasm
 
 **/MinesExtension/*.js
+
+*.zip
