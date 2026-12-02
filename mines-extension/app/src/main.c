@@ -3,6 +3,9 @@
 
 #include "mines.h"
 
+#define WIDTH 5
+#define HEIGHT 5
+
 int main(int argc, char *argv[])
 {
     (void)argc;
@@ -13,14 +16,14 @@ int main(int argc, char *argv[])
     const char *seed = "seed2";
     double seed_size = sizeof("seed2");
 
-    double width = 5;
-    double height = 5;
+    double width = WIDTH;
+    double height = HEIGHT;
     double mine_count = 5;
 
     double x_pos = 2;
     double y_pos = 2;
 
-    char buffer[5 * 5];
+    char buffer[WIDTH * HEIGHT];
     double buffer_size = sizeof(buffer);
     memset(buffer, 0, (size_t)buffer_size);
 

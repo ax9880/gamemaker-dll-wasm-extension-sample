@@ -22,6 +22,6 @@ endif()
 
 target_include_directories(${PROJECT_NAME} PUBLIC include)
 
-if(CMAKE_BUILD_TYPE MATCHES DEBUG)
+if(CMAKE_BUILD_TYPE MATCHES "Debug")
     target_compile_definitions(${PROJECT_NAME} PUBLIC GRID_DIAGNOSTICS SOLVER_DIAGNOSTICS TIME_MINELAYOUT)
 endif()

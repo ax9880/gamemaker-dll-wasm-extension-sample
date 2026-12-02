@@ -36,6 +36,10 @@
 
 #include <tgmath.h>
 
+#ifdef TIME_MINELAYOUT
+    #include "time.h"
+#endif
+
 #include "puzzles.h"
 #include "grid.h"
 
@@ -2838,6 +2842,7 @@ double mines_generate_board(const double width, const double height,
     memset(state->layout, 0, sizeof(struct mine_layout));
     state->layout->refcount = 1;
     state->layout->start_tile = -1;
+    state->layout->unique = params.unique;
 
     state->layout->nmines_is_proportion = params.nmines_is_proportion;
     state->layout->nmines = params.nmines;
