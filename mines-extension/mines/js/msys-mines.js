@@ -35,7 +35,7 @@ function minesIsReady() {
 }
 
 function minesSetSeed(seedPtr, seedSize) {
-    // GameMaker passes the address as a string like "0xFF..."
+    // GameMaker passes the address as a string like "0x1234..."
     const seedAddress = parseInt(seedPtr, 16);
     const seedBytes = globalThis.Module.HEAP8.slice(seedAddress, seedAddress + seedSize);
 
@@ -46,11 +46,11 @@ function minesSetSeed(seedPtr, seedSize) {
         internalSeedPtr = 0;
     }
 
-    // The pointer that GameMaker provides is in the memory space of its own runner.wasm,
-    // which is different from the memory space of mines.wasm, so we need to create a new
-    // buffer in our WebAssembly module and copy the data to this new buffer.
-
-    // Creates a new buffer in the memory of the mines.wasm extension
+    // The pointer that GameMaker provides is in the memory space of its own
+    // runner.wasm, which is different from the memory space of this module, so
+    // we need to create a new buffer in our WebAssembly module and copy the
+    // data to this new buffer.
+    // Creates a new buffer in the memory of the this module
     internalSeedPtr = minesInstance._malloc(seedSize);
 
     if (internalSeedPtr == 0) {
