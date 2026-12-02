@@ -2801,7 +2801,7 @@ double mines_generate_board(const double width, const double height,
 {
     if (mines_seed == NULL)
     {
-        printf("Seed can't be null, set the seed before calling this method\n");
+        printf("Seed can't be null, set the seed before calling this function\n");
 
         return 0;
     }
@@ -2881,7 +2881,7 @@ double mines_generate_board(const double width, const double height,
 
     if (mines_output_buffer_size != state->grid->ntiles)
     {
-        printf("Board length mismatch, generated %d tiles but output board is size %d. Set the board before calling this method", state->grid->ntiles, mines_output_buffer_size);
+        printf("Board length mismatch, generated %d tiles but output board is size %d. Set the board before calling this function", state->grid->ntiles, mines_output_buffer_size);
 
         return 0;
     }

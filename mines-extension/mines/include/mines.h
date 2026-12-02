@@ -19,7 +19,7 @@ EXPORT void mines_set_output_buffer(char *buffer, double buffer_size);
 
 /*
 @description Generate a Minesweeper board.
-Set the seed and output board before calling this method. After doing so, you may clear the seed and output buffers.
+Set the seed and output board before calling this function. After doing so, you may clear the seed and output buffers.
 @param {Id.Real} width Board width.
 @param {Id.Real} height Board height.
 @param {Id.Real} mine_count Mine count. Note that depending on the board size and mine count, the final board may have less mines than this, so you should count them after generating the board.

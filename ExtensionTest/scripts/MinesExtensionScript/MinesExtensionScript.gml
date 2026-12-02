@@ -1,13 +1,13 @@
 /// @function generate_board(width, height, mine_count, x_pos, y_pos, output_array)
 /// @description Generate a Minesweeper board.
-/// This method generates a random seed, so call randomise() or random_set_seed() beforehand.
+/// This function generates a random seed, so call randomise() or random_set_seed() beforehand.
 /// @param {Id.Real} width Board width.
 /// @param {Id.Real} height Board height.
 /// @param {Id.Real} mine_count Mine count. Note that depending on the board size and mine count, the final board may have less mines than this, so you should count them after generating the board.
 /// @param {Id.Real} x_pos X coordinate of the first tile selected by the player [0, width - 1]
 /// @param {Id.Real} y_pos Y coordinate of the first tile selected by the player [0, height - 1]
 /// @param {Bool} is_no_guess True if it should be possible to solve the generated board without guessing.
-/// @param {Array} output_array Output array with generated board. Must be empty before calling this method. Its final length will be width*height. 0 = no mine, 1 = mine, starting from the top left. If the method fails, the array will not be modified.
+/// @param {Array} output_array Output array with generated board. Must be empty before calling this function. Its final length will be width*height. 0 = no mine, 1 = mine, starting from the top left. If the function fails, the array will not be modified.
 /// @return {Bool} True if board could be generated, false otherwise (for example, some parameters are invalid).
 function generate_board(width, height, mine_count, x_pos, y_pos, is_no_guess, output_array)
 {
@@ -25,7 +25,7 @@ function generate_board(width, height, mine_count, x_pos, y_pos, is_no_guess, ou
 	
 	if (array_length(output_array) != 0)
 	{
-		show_debug_message("Failed to generate board, output array is not empty. Create a new array or clear the current one before calling this method");
+		show_debug_message("Failed to generate board, output array is not empty. Create a new array or clear the current one before calling this function");
 		
 		return false;
 	}
