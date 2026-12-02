@@ -1,5 +1,6 @@
 /// @function generate_board(width, height, mine_count, x_pos, y_pos, output_array)
 /// @description Generate a Minesweeper board that can be solved without guessing.
+/// This method generates a random seed, so call randomise() or random_set_seed() beforehand.
 /// @param {Id.Real} width Board width.
 /// @param {Id.Real} height Board height.
 /// @param {Id.Real} mine_count Mine count. Note that depending on the board size and mine count, the final board may have less mines than this, so you should count them after generating the board.
