@@ -35,7 +35,7 @@ function generate_board()
 	
 		board_string += string(value);
 		
-		if (i + 1 < width && (i + 1) % width == 0)
+		if (i + 1 < array_length(output_array) and (i + 1) % width == 0)
 		{
 			board_string += "\n";
 		}
