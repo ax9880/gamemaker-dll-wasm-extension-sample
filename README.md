@@ -2,6 +2,8 @@
 
 This is example code for a GameMaker DLL and web extension (using a WebAssembly (Wasm) module for the latter). The code for both platforms is compiled from the same C files, and the web version has some additional JS glue code to interact with the WebAssembly module. The concrete use case was to create a Minesweeper board generator based on code from [Simon Tatham's Portable Puzzle Collection](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/).
 
+ExtensionTest is a sample GameMaker project that uses this extension. In this repository, its extension/ folder does not contain any compiled files. You can get these from the releases section.
+
 ## How to use
 
 1. Download and extract the ZIP file from the releases section.
