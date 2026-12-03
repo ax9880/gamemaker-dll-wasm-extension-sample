@@ -14,7 +14,7 @@
   "copyToTargets":17179869248,
   "description":"",
   "exportToGame":true,
-  "extensionVersion":"1.0.1",
+  "extensionVersion":"1.0.2",
   "files":[
     {"$GMExtensionFile":"v1","%Name":"","constants":[],"copyToTargets":64,"filename":"msys-mines.dll","final":"","functions":[
         {"$GMExtensionFunction":"","%Name":"mines_set_seed","argCount":0,"args":[1,2,],"documentation":"@description Set the seed used to generate the board. Call this every time before you generate a board.\r\n@param {Pointer} seed_address Seed buffer address. The buffer must be buffer_s8 type. This buffer must be kept alive until after you generate a board.\r\n@param {Id.Real} seed_size Seed size.","externalName":"mines_set_seed","help":"seed_address, seed_size","hidden":false,"kind":1,"name":"mines_set_seed","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
