@@ -2864,12 +2864,16 @@ double mines_generate_board(const double width, const double height,
     {
         printf("X position outside range: %d\n", x_position);
 
+        free_game(state);
+
         return false;
     }
 
     if (y_position < 0 || y_position >= params.h)
     {
         printf("Y position outside range: %d\n", y_position);
+
+        free_game(state);
 
         return false;
     }
@@ -2881,7 +2885,9 @@ double mines_generate_board(const double width, const double height,
 
     if (mines_output_buffer_size != state->grid->ntiles)
     {
-        printf("Board length mismatch, generated %d tiles but output board is size %d. Set the board before calling this function", state->grid->ntiles, mines_output_buffer_size);
+        printf("Board length mismatch, generated %d tiles but output board is size %d. Set the board before calling this function\n", state->grid->ntiles, mines_output_buffer_size);
+
+        free_game(state);
 
         return 0;
     }
@@ -2891,6 +2897,8 @@ double mines_generate_board(const double width, const double height,
     if (mines_output_buffer == NULL)
     {
         printf("Output buffer can't be null\n");
+
+        free_game(state);
 
         return 0;
     }
