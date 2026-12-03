@@ -56,7 +56,7 @@ else
 // The utility function manages the memory, you don't need to free any buffers
 ```
 
-For the parameters above the output array has 20 elements and it would look like this:
+Given the parameters above the output array will have 20 elements and it would look like this:
 ```
 10001110000000001000
 ```
@@ -85,10 +85,11 @@ Read the following sections if you are interested in developing and creating you
 
 ### Windows
 
-1. Install [Visual Studio Code](https://code.visualstudio.com/).
-1. Install C/C++ extensions.
-    * C/C++ Extension Pack
-    * CMake Language Support
+1. Install [GameMaker](https://gamemaker.io).
+1. Install [Visual Studio Code](https://code.visualstudio.com/) or your editor of choice.
+    1. Install C/C++ extensions.
+        * C/C++ Extension Pack
+        * CMake Language Support
 1. Install [MSYS2](https://www.msys2.org/), for example following [these instructions](https://code.visualstudio.com/docs/cpp/config-mingw).
 1. After installation, open the UCRT64 terminal and install the compiler toolchain.
     * You need to install GCC, CMake, and Ninja.
@@ -346,6 +347,7 @@ cmake --build --preset wasm-release
 
 # Useful links
 
+* [Simon Tatham's Portable Puzzle Collection](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/)
 * [GameMaker - The Extension Editor](https://manual.gamemaker.io/lts/en/index.htm#t=The_Asset_Editors%2FExtensions.htm)
 * [GameMaker - Introduction to Creating Extensions in GameMaker](https://gamemaker.io/es/help/articles/introduction-to-creating-extensions-in-gamemaker)
 * [GameMaker - JSDoc Comments](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Code_Editor_Properties/JSDoc_Script_Comments.htm)
