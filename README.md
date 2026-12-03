@@ -4,7 +4,7 @@ This is example code for a GameMaker DLL and web extension (using a WebAssembly 
 
 ## How to use
 
-1. Download and extract the ZIP file.
+1. Download and extract the ZIP file from the releases section.
 1. Open your GameMaker project.
 1. Right click on Asset Browser > Add Existing
     1. Select the file `extensions/MinesExtension/MinesExtension.yy`.
