@@ -12,7 +12,7 @@ ExtensionTest is a sample GameMaker project that uses this extension. In this re
     1. Select the file `extensions/MinesExtension/MinesExtension.yy`.
     1. [Optional] Select the file `scripts/MinesExtensionScript/MinesExtensionScript.yy`.
 
-The prefix for this extension's functions are `mines_*` (desktop) and `web_mines_*` (web).
+The prefixes for this extension's functions are `mines_*` (desktop) and `web_mines_*` (web).
 
 On desktop, you can use the extension once your game starts, but on web, you have to wait until the module is ready, by calling the `web_mines_is_ready()` function periodically and checking the result.
 ```c
