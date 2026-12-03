@@ -17,7 +17,7 @@ On desktop, you can use the extension once your game starts, but on web, you hav
 // In a step event or something similar
 if (os_type == os_gxgames)
 {
-	if (web_mines_is_ready())
+    if (web_mines_is_ready())
     {
         // Set a flag / Do something with the result
     }
@@ -44,7 +44,7 @@ var output_array = []
 // Call the script
 var is_successful = generate_board(width, height, mine_count, x_pos, y_pos, is_no_guess, output_array);
 
-if (!is_successful)
+if (is_successful)
 {
     // Do something with the output array
 }
