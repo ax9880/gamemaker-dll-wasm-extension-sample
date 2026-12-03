@@ -2903,6 +2903,9 @@ double mines_generate_board(const double width, const double height,
 
     assert(mines_output_buffer_size == state->grid->ntiles);
 
+    // Do a sanity check to ensure you can memcpy from bool* to char*
+    static_assert(sizeof(bool) == sizeof(char), "bool should be same size as char");
+
     // Copy layout to output buffer
     memcpy(mines_output_buffer, state->layout->mines, mines_output_buffer_size);
 
