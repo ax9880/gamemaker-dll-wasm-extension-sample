@@ -77,6 +77,8 @@ This extension generates a Minesweeper board using Simon Tatham's generator for 
 
 In the original code, the board is generated in the `open_square()` function. I left only the board generation calls. All the calls from that function on are mostly untouched and I treated them like a black box. In addition, the game parameters are no longer parsed from a description string, but instead they are simply passed directly to the function and via related structs.
 
+The license [MINES_LICENSE](./MINES_LICENCE) applies to the files in the mines/ project apart from `export.h` and additional functions in `mines.c`.
+
 ## Making GameMaker extensions
 
 Read the following sections if you are interested in developing and creating your own extensions.
