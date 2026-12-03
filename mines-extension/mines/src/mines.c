@@ -2782,13 +2782,13 @@ static int mines_seed_size = 0;
 static char *mines_output_buffer = NULL;
 static int mines_output_buffer_size = 0;
 
-void mines_set_seed(const char *seed, double seed_size)
+void mines_set_seed(const char *seed, const double seed_size)
 {
     mines_seed = seed;
     mines_seed_size = (int)seed_size;
 }
 
-void mines_set_output_buffer(char *buffer, double buffer_size)
+void mines_set_output_buffer(char *buffer, const double buffer_size)
 {
     mines_output_buffer = buffer;
     mines_output_buffer_size = (int)buffer_size;
@@ -2851,7 +2851,7 @@ double mines_generate_board(const double width, const double height,
     state->layout->rs = random_new(mines_seed, (int)mines_seed_size);
 
     // wh
-    int total_tiles_count = state->grid->ntiles;
+    const int total_tiles_count = state->grid->ntiles;
 
     // Board: Player knowledge
     state->board = snewn(total_tiles_count, signed char);
@@ -2879,9 +2879,18 @@ double mines_generate_board(const double width, const double height,
     }
 
     // Convert (x, y) to tile
-    int tile = y_position * state->w + x_position;
+    const int tile = y_position * state->w + x_position;
 
     open_square(state, tile);
+
+    if (mines_output_buffer == NULL)
+    {
+        printf("Output buffer can't be null\n");
+
+        free_game(state);
+
+        return 0;
+    }
 
     if (mines_output_buffer_size != state->grid->ntiles)
     {
@@ -2894,29 +2903,8 @@ double mines_generate_board(const double width, const double height,
 
     assert(mines_output_buffer_size == state->grid->ntiles);
 
-    if (mines_output_buffer == NULL)
-    {
-        printf("Output buffer can't be null\n");
-
-        free_game(state);
-
-        return 0;
-    }
-
-    // Write mine positions in layout
-    for (int i = 0; i < mines_output_buffer_size; i++)
-    {
-        const bool has_mine = (state->layout->mines[i] == true);
-
-        if (has_mine)
-        {
-            mines_output_buffer[i] = 1;
-        }
-        else
-        {
-            mines_output_buffer[i] = 0;
-        }
-    }
+    // Copy layout to output buffer
+    memcpy(mines_output_buffer, state->layout->mines, mines_output_buffer_size);
 
     free_game(state);
 
