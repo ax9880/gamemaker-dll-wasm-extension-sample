@@ -166,7 +166,11 @@ Read the following sections if you are interested in developing and creating you
 
 ### Restrictions
 
-GameMaker's extension editor only allows setting double or string type arguments. Extension functions can accept pointers to buffers if they are configured as "string" parameters. In addition, in DLL extension functions with more than four arguments, all arguments must have the same type. For example, in such a function, it would not be possible to pass string and double values; you have to split that into different functions or change your extension's logic.
+GameMaker's extension editor only allows configuring double or string type arguments. Extension functions can accept pointers to buffers if they are configured as "string" parameters. In addition, in DLL extension functions with more than four arguments, all arguments must have the same type. For example, in such a function, it would not be possible to pass string and double values; you have to split that into different functions or change your extension's logic (also see [note below](#note)).
+
+You can work with more complex data if you implement the [YYRunner Extension Interface](https://github.com/YoYoGames/GMEXT-Steamworks/blob/194a778f07a0271dcdde64e220bd4596f81c8f81/source/Steamworks_vs/Steamworks/Extension_Interface.h). See [this discussion on Reddit](https://www.reddit.com/r/gamemaker/s/mmSkyPbe7A) by BonnieDTF and official extensions like [GameMaker's Bluetooth Extension](https://github.com/YoYoGames/GMEXT-Bluetooth/tree/main).
+
+Note that using that in a Wasm extension may be more difficult because [your module will not be able to directly use the memory in the pointers passed to the interface](#buffer-access). I believe it will need additional JS glue code.
 
 #### Note
 
@@ -355,6 +359,7 @@ cmake --build --preset wasm-release
 * [GameMaker - The Extension Editor](https://manual.gamemaker.io/lts/en/index.htm#t=The_Asset_Editors%2FExtensions.htm)
 * [GameMaker - Introduction to Creating Extensions in GameMaker](https://gamemaker.io/es/help/articles/introduction-to-creating-extensions-in-gamemaker)
 * [GameMaker - JSDoc Comments](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Code_Editor_Properties/JSDoc_Script_Comments.htm)
+* [GameMaker - YYRunner Extension Interface header file](https://github.com/YoYoGames/GMEXT-Steamworks/blob/194a778f07a0271dcdde64e220bd4596f81c8f81/source/Steamworks_vs/Steamworks/Extension_Interface.h)
 * [MDN Web Docs - Compiling a new C/C++ module to WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/C_to_Wasm)
 * [Emscripten - CMake support](https://emscripten.org/docs/compiling/CMake.html#cmake-support)
 * [Emscripten with CMake](https://stunlock.gg/posts/emscripten_with_cmake)
