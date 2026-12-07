@@ -251,9 +251,13 @@ To compile to Wasm, you need to [install the Emscripten SDK](#emscripten) and [c
 
 To avoid issues with GameMaker's own Wasm runner, make sure to compile your modules with the `-sMODULARIZE=1` flag, otherwise the game might not load at all.
 
-Compile the project to obtain a .wasm file and a .js file. In GameMaker, add both of these files to the extension. In addition to these two files, you need to create an additional JS file that will provide the glue code between the Wasm module and your scripts. See [msys-mines.js](./mines-extension/mines/js/msys-mines.js). In this file you will write the extension functions that you will set up and call in GameMaker.
+You can also consider using the [recommended flags](https://emscripten.org/docs/compiling/best_practices.html#recommended-flags). However, you should not use the option `-sEXPORT_ES6` as you may get the error "import.meta may only appear in a module".
 
-**Note:** In the extension resources, this file needs to go after the compiled/generated .wasm and .js files, because it needs your module to be defined first.
+Compile the project to obtain a .wasm file and a .js file. In GameMaker, add both of these files to the extension. In addition to these two files, you need to create an additional JS file that will provide the glue code between the Wasm module and your scripts. See [extern-post.js](./mines-extension/mines/js/extern-post.js). In this file you will write the extension functions that you will set up and call in GameMaker.
+
+You can link this file with the `<module>.js` file using the `--extern-post-js` option and setting the CMake property `LINK_DEPENDS`. This way, if you edit the file, CMake will update the output `<module>.js` file. You need to use the "extern-post" option because this code needs the module to be defined first. Lastly, you can also consider minifying this file before building the module.
+
+**Note:** If you don't use the `--extern-post-js` option, in GameMaker, add your file after the compiled/generated .wasm and .js, because this file needs the module to be defined first.
 
 In this glue file, the most important part is to override the `locateFile` function. GameMaker will place your .wasm file in an `assets/` folder, but by default your `<module>.js` file will try to look for it in the root folder. Override this function to tell it to search for the file in the assets folder instead.
 
@@ -325,7 +329,7 @@ Because each Wasm module has separate memory, your module will not be able to ac
 
 #### Proxies
 
-If you use a [proxy file](https://manual.gamemaker.io/lts/en/index.htm#t=The_Asset_Editors%2FExtension_Creation%2FCreating_An_Extension.htm), you might be able to use the same function names and documentation as in the DLL extension, but I couldn't get it to work.
+If you use a [proxy file](https://manual.gamemaker.io/lts/en/index.htm#t=The_Asset_Editors%2FExtension_Creation%2FCreating_An_Extension.htm), you might be able to use the same function names and documentation as in the DLL extension, but I couldn't get it to work. I always got an error like "Error occured: RuntimeError: index out of bounds" when making a JS proxy for a DLL file, even in a simple example.
 
 # Building the extensions
 
