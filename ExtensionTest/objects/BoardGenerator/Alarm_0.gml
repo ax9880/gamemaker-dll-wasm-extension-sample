@@ -12,7 +12,7 @@ else
 	self.is_ready = true;
 }
 
-// Continuosly check if the extension is ready
+// Continuously check if the extension is ready
 if (!self.is_ready)
 {
 	show_debug_message("Mines extension not ready yet");
